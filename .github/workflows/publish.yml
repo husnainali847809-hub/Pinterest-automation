@@ -38,7 +38,6 @@ jobs:
       - name: Generate website article and publish DEV.to cross-post
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: gemini-3.5-flash-lite
           GITHUB_CONTENT_TOKEN: ${{ secrets.GITHUB_CONTENT_TOKEN }}
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
           SCHEDULE_CRON: ${{ github.event.schedule }}
