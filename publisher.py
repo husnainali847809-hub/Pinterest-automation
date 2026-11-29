@@ -1,4 +1,4 @@
-import os,re,json,base64,hashlib,argparse,textwrap,html
+import os,re,json,base64,hashlib,argparse,textwrap,html,time
 from datetime import datetime,timezone
 from io import BytesIO
 import requests
@@ -14,20 +14,70 @@ def reqenv(k):
  return v
 def esc(x):return html.escape(str(x or ""),quote=True)
 def slugify(x):return re.sub(r"[^a-z0-9]+","-",x.lower()).strip("-")[:65]
+def gemini_models(api_key):
+ url="https://generativelanguage.googleapis.com/v1beta/models"
+ found=[]
+ token=None
+ try:
+  for _ in range(5):
+   params={"key":api_key,"pageSize":100}
+   if token:params["pageToken"]=token
+   r=requests.get(url,params=params,timeout=30)
+   r.raise_for_status()
+   data=r.json()
+   for item in data.get("models",[]):
+    name=item.get("name","").replace("models/","")
+    methods=item.get("supportedGenerationMethods",[])
+    if name and "generateContent" in methods:found.append(name)
+   token=data.get("nextPageToken")
+   if not token:break
+ except requests.RequestException as e:
+  print("Gemini model discovery unavailable; using safe fallback list:",str(e)[:300])
+ return list(dict.fromkeys(found))
 def article(site,topic,old):
- model=os.getenv("GEMINI_MODEL","gemini-3.5-flash-lite")
+ api_key=reqenv("GEMINI_API_KEY")
+ preferred=os.getenv("GEMINI_MODEL","gemini-3.8-flash").strip()
  prompt=f"""Write an original evergreen 650-850 word article for {site['name']}. Topic: {topic}.
 Use clear natural English for beginners, practical examples, intro, 4-5 sections, bullets and concise conclusion.
 Be accurate. Do not invent statistics, studies, quotes or unsupported features. No medical, legal or financial advice.
 No copied text, external links or keyword stuffing. Return ONLY JSON:
 {{"title":"45-65 character title","description":"140-160 character meta description","excerpt":"1-2 sentence summary","tags":["tag1","tag2","tag3","tag4"],"sections":[{{"heading":"Heading","paragraphs":["paragraph"],"bullets":["point"]}}],"conclusion":"short conclusion"}}
 Avoid repeating recent titles: {json.dumps(old[-40:])}"""
- u=f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
- r=requests.post(u,params={"key":reqenv("GEMINI_API_KEY")},json={"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseMimeType":"application/json","temperature":0.7}},timeout=120)
- if not r.ok: raise RuntimeError(f"Gemini API error {r.status_code} for model {model}: {r.text[:1800]}")
- a=json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
- if not all(a.get(k) for k in ("title","description","excerpt","sections","conclusion")) or len(a["sections"])<3:raise ValueError("Incomplete article from Gemini")
- return a
+ available=gemini_models(api_key)
+ fallback=["gemini-3.8-flash","gemini-3.5-flash-lite","gemini-3.5-flash","gemini-3.1-flash-lite","gemini-3.1-pro-preview"]
+ if available:
+  ordered=[preferred]+[m for m in fallback if m in available]+[m for m in available if m not in fallback and m!=preferred]
+ else:
+  ordered=list(dict.fromkeys([preferred]+fallback))
+ errors=[]
+ for model in ordered:
+  u=f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+  for attempt in range(3):
+   try:
+    r=requests.post(u,params={"key":api_key},json={"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseMimeType":"application/json"}},timeout=120)
+    if r.status_code in (404,429,500,502,503,504):
+     msg=f"{model}: HTTP {r.status_code} {r.text[:500]}"
+     errors.append(msg)
+     if r.status_code==429 or r.status_code>=500:
+      time.sleep(2**attempt)
+      continue
+     break
+    r.raise_for_status()
+    payload=r.json()
+    text=payload["candidates"][0]["content"]["parts"][0]["text"]
+    a=json.loads(text)
+    if not all(a.get(k) for k in ("title","description","excerpt","sections","conclusion")) or len(a["sections"])<3:
+     raise ValueError("Model returned incomplete article JSON")
+    print("Article generated successfully with Gemini model:",model)
+    return a
+   except (requests.RequestException,KeyError,IndexError,ValueError,json.JSONDecodeError) as e:
+    errors.append(f"{model}: {str(e)[:500]}")
+    if isinstance(e,requests.RequestException) and getattr(e.response,"status_code",0) in (400,401,403):
+     raise RuntimeError("Gemini request rejected. Check GEMINI_API_KEY, API access and request settings. "+str(e)[:1000]) from e
+    if attempt<2:time.sleep(2**attempt)
+    else:break
+ raise RuntimeError("All available Gemini models failed. Tried: "+", ".join(ordered)+". Last errors: "+" | ".join(errors[-8:]))
+
 def graphic(site,a):
  im=Image.new("RGB",(1000,1500),"#111827");d=ImageDraw.Draw(im);ac=site["accent"]
  d.rectangle((0,0,1000,25),fill=ac);d.ellipse((650,-150,1250,450),fill=ac);d.ellipse((-250,1050,400,1650),fill="#263448");d.rounded_rectangle((55,65,945,1435),radius=40,outline="#ffffff55",width=3)
