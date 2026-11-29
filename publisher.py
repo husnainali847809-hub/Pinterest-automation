@@ -100,7 +100,7 @@ class DevTo:
    sections.extend(str(p) for p in sec.get("paragraphs",[]))
    if sec.get("bullets"): sections.extend("- "+str(x) for x in sec["bullets"])
   body="\n\n".join([a["excerpt"],*sections,"## Final thoughts",a["conclusion"],"---","Explore more helpful resources at ["+site["name"]+"]("+site["base"]+")."])
-  payload={"article":{"title":a["title"][:120],"body_markdown":body,"published":True,"tags":tags[:4],"description":a["description"][:160],"canonical_url":url,"main_image":img}}
+  payload={"article":{"title":a["title"][:120],"body_markdown":body,"published":True,"tags":",".join(tags[:4]),"description":a["description"][:160],"canonical_url":url,"main_image":img}}
   r=self.s.post("https://dev.to/api/articles",json=payload,timeout=90)
   if r.status_code not in (200,201): raise RuntimeError("DEV.to publishing failed ("+str(r.status_code)+"): "+r.text[:1200])
   data=r.json()
