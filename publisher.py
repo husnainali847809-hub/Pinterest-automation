@@ -145,6 +145,5 @@ def main():
  state.setdefault("titles",[]).append(a["title"]);state["titles"]=state["titles"][-200:]
  state.setdefault("published_slots",[]).append(slotkey);state["published_slots"]=state["published_slots"][-120:]
  json.dump(state,open("seen.json","w"),ensure_ascii=False,indent=2)
- gh.put("husnainali847809-hub/Pinterest-automation","seen.json",json.dumps(state,ensure_ascii=False,indent=2),"Save publishing history")
  print("PUBLISHED WEBSITE ARTICLE:",url);print("PUBLISHED DEV.to ARTICLE:",result.get("url"));print("DEV.to ARTICLE ID:",result.get("id"))
 if __name__=="__main__":main()
