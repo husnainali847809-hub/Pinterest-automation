@@ -39,6 +39,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GITHUB_CONTENT_TOKEN: ${{ secrets.GITHUB_CONTENT_TOKEN }}
+          CONTENT_TOKEN: ${{ secrets.CONTENT_TOKEN }}
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
           SCHEDULE_CRON: ${{ github.event.schedule }}
           MANUAL_SITE: ${{ inputs.site }}
