@@ -141,9 +141,10 @@ def main():
  topic=site["topics"][(len(state.get("titles",[]))//2)%len(site["topics"])]
  a=article(site,topic,state.get("titles",[]));suffix=hashlib.sha1((date+key+a["title"]).encode()).hexdigest()[:5];slug=f"{date}-{slugify(a['title'])}-{suffix}";img=graphic(site,a)
  if args.dry_run:print("DRY RUN: "+json.dumps({"site":site["name"],"topic":topic,"title":a["title"],"slug":slug},indent=2));return
- gh=GH();url,image_url=publish_site(gh,site,a,slug,date,img);dt=DevTo();result=dt.publish(site,a,url,image_url)
+ dt=DevTo();gh=GH();url,image_url=publish_site(gh,site,a,slug,date,img);result=dt.publish(site,a,url,image_url)
  state.setdefault("titles",[]).append(a["title"]);state["titles"]=state["titles"][-200:]
  state.setdefault("published_slots",[]).append(slotkey);state["published_slots"]=state["published_slots"][-120:]
  json.dump(state,open("seen.json","w"),ensure_ascii=False,indent=2)
+ gh.put("husnainali847809-hub/Pinterest-automation","seen.json",json.dumps(state,ensure_ascii=False,indent=2),"Save publishing history")
  print("PUBLISHED WEBSITE ARTICLE:",url);print("PUBLISHED DEV.to ARTICLE:",result.get("url"));print("DEV.to ARTICLE ID:",result.get("id"))
 if __name__=="__main__":main()
