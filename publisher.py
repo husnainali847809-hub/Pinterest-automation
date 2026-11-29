@@ -104,6 +104,31 @@ class Pinterest:
   tags=" ".join("#"+re.sub(r"[^A-Za-z0-9]","",x.replace(" ","")) for x in a.get("tags",[])[:4])
   p={"board_id":b,"title":a["title"][:100],"description":(a["excerpt"]+" "+tags)[:490],"link":url,"alt_text":"Pinterest guide: "+a["title"],"media_source":{"source_type":"image_url","url":img,"is_standard":True}}
   r=self.s.post(PAPI+"/pins",json=p,timeout=90);r.raise_for_status();return r.json()
+class DevTo:
+ def __init__(self):
+  key=reqenv("DEVTO_API_KEY")
+  self.s=requests.Session()
+  self.s.headers.update({"api-key":key,"Accept":"application/vnd.forem.api-v1+json","Content-Type":"application/json"})
+  r=self.s.get("https://dev.to/api/users/me",timeout=45);r.raise_for_status()
+  print("DEV.to account verified:",r.json().get("username","authenticated"))
+ def publish(self,site,a,url,img):
+  tags=[]
+  for t in a.get("tags",[]):
+   tag=re.sub(r"[^a-z0-9]","",str(t).lower())[:20]
+   if tag and tag not in tags: tags.append(tag)
+  sections=[]
+  for sec in a.get("sections",[]):
+   sections.append("## "+str(sec.get("heading","")).strip())
+   sections.extend(str(p) for p in sec.get("paragraphs",[]))
+   if sec.get("bullets"): sections.extend("- "+str(x) for x in sec["bullets"])
+  body="\n\n".join([a["excerpt"],*sections,"## Final thoughts",a["conclusion"],"---","Explore more helpful resources at ["+site["name"]+"]("+site["base"]+")."])
+  payload={"article":{"title":a["title"][:120],"body_markdown":body,"published":True,"tags":tags[:4],"description":a["description"][:160],"canonical_url":url,"main_image":img}}
+  r=self.s.post("https://dev.to/api/articles",json=payload,timeout=90)
+  if r.status_code not in (200,201): raise RuntimeError("DEV.to publishing failed ("+str(r.status_code)+"): "+r.text[:1200])
+  data=r.json()
+  if not data.get("url"): raise RuntimeError("DEV.to returned no article URL: "+str(data)[:1000])
+  return data
+
 def main():
  ap=argparse.ArgumentParser();ap.add_argument("--cron",default=os.getenv("SCHEDULE_CRON",""));ap.add_argument("--site",default=os.getenv("MANUAL_SITE",""));ap.add_argument("--dry-run",action="store_true");args=ap.parse_args()
  schedule={"0 3 * * *":("smarttools","08:00 PKT"),"0 7 * * *":("templivox","12:00 PKT"),"0 11 * * *":("smarttools","16:00 PKT"),"0 15 * * *":("templivox","20:00 PKT")}
@@ -116,9 +141,9 @@ def main():
  topic=site["topics"][(len(state.get("titles",[]))//2)%len(site["topics"])]
  a=article(site,topic,state.get("titles",[]));suffix=hashlib.sha1((date+key+a["title"]).encode()).hexdigest()[:5];slug=f"{date}-{slugify(a['title'])}-{suffix}";img=graphic(site,a)
  if args.dry_run:print("DRY RUN: "+json.dumps({"site":site["name"],"topic":topic,"title":a["title"],"slug":slug},indent=2));return
- gh=GH();url,image_url=publish_site(gh,site,a,slug,date,img);pt=Pinterest();board=pt.board(site["board"]);result=pt.create(board,a,url,image_url)
+ gh=GH();url,image_url=publish_site(gh,site,a,slug,date,img);dt=DevTo();result=dt.publish(site,a,url,image_url)
  state.setdefault("titles",[]).append(a["title"]);state["titles"]=state["titles"][-200:]
  state.setdefault("published_slots",[]).append(slotkey);state["published_slots"]=state["published_slots"][-120:]
  json.dump(state,open("seen.json","w"),ensure_ascii=False,indent=2)
- print("PUBLISHED ARTICLE:",url);print("PINTEREST PIN ID:",result.get("id"))
+ print("PUBLISHED WEBSITE ARTICLE:",url);print("PUBLISHED DEV.to ARTICLE:",result.get("url"));print("DEV.to ARTICLE ID:",result.get("id"))
 if __name__=="__main__":main()
