@@ -1,0 +1,61 @@
+name: DEV.to Article Publisher
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+    - cron: "0 7 * * *"
+    - cron: "0 11 * * *"
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+    inputs:
+      site:
+        description: Website to publish for
+        required: true
+        type: choice
+        options:
+          - smarttools
+          - templivox
+      dry_run:
+        description: Preview only (do not publish)
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: devto-article-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out automation
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run publisher
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_CONTENT_TOKEN: ${{ secrets.GITHUB_CONTENT_TOKEN }}
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          SCHEDULE_CRON: ${{ github.event.schedule }}
+          MANUAL_SITE: ${{ inputs.site }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        shell: bash
+        run: |
+          args=(--cron "$SCHEDULE_CRON")
+          if [[ -n "$MANUAL_SITE" ]]; then args+=(--site "$MANUAL_SITE"); fi
+          if [[ "$DRY_RUN" == "true" ]]; then args+=(--dry-run); fi
+          python publisher.py "${args[@]}"
