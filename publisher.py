@@ -15,7 +15,7 @@ def reqenv(k):
 def esc(x):return html.escape(str(x or ""),quote=True)
 def slugify(x):return re.sub(r"[^a-z0-9]+","-",x.lower()).strip("-")[:65]
 def article(site,topic,old):
- model=os.getenv("GEMINI_MODEL","gemini-2.5-flash")
+ model=os.getenv("GEMINI_MODEL","gemini-3.5-flash-lite")
  prompt=f"""Write an original evergreen 650-850 word article for {site['name']}. Topic: {topic}.
 Use clear natural English for beginners, practical examples, intro, 4-5 sections, bullets and concise conclusion.
 Be accurate. Do not invent statistics, studies, quotes or unsupported features. No medical, legal or financial advice.
@@ -23,7 +23,8 @@ No copied text, external links or keyword stuffing. Return ONLY JSON:
 {{"title":"45-65 character title","description":"140-160 character meta description","excerpt":"1-2 sentence summary","tags":["tag1","tag2","tag3","tag4"],"sections":[{{"heading":"Heading","paragraphs":["paragraph"],"bullets":["point"]}}],"conclusion":"short conclusion"}}
 Avoid repeating recent titles: {json.dumps(old[-40:])}"""
  u=f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
- r=requests.post(u,params={"key":reqenv("GEMINI_API_KEY")},json={"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseMimeType":"application/json","temperature":0.7}},timeout=120);r.raise_for_status()
+ r=requests.post(u,params={"key":reqenv("GEMINI_API_KEY")},json={"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseMimeType":"application/json","temperature":0.7}},timeout=120)
+ if not r.ok: raise RuntimeError(f"Gemini API error {r.status_code} for model {model}: {r.text[:1800]}")
  a=json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
  if not all(a.get(k) for k in ("title","description","excerpt","sections","conclusion")) or len(a["sections"])<3:raise ValueError("Incomplete article from Gemini")
  return a
