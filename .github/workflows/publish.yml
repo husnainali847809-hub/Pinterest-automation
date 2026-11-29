@@ -1,4 +1,4 @@
-name: Pinterest Article Publisher
+name: DEV.to Article Publisher
 on:
   schedule:
     - cron: "0 3 * * *"
@@ -35,15 +35,12 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Validate Python syntax
         run: python -m py_compile publisher.py
-      - name: Generate article and publish Pin
+      - name: Generate website article and publish DEV.to cross-post
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-2.5-flash
           GITHUB_CONTENT_TOKEN: ${{ secrets.GITHUB_CONTENT_TOKEN }}
-          PINTEREST_ACCESS_TOKEN: ${{ secrets.PINTEREST_ACCESS_TOKEN }}
-          PINTEREST_APP_ID: ${{ secrets.PINTEREST_APP_ID }}
-          PINTEREST_APP_SECRET: ${{ secrets.PINTEREST_APP_SECRET }}
-          PINTEREST_REFRESH_TOKEN: ${{ secrets.PINTEREST_REFRESH_TOKEN }}
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
           SCHEDULE_CRON: ${{ github.event.schedule }}
           MANUAL_SITE: ${{ inputs.site }}
         run: |
@@ -63,6 +60,6 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add seen.json
-            git commit -m "Update Pinterest publishing history"
+            git commit -m "Update DEV.to publishing history"
             git push
           fi
