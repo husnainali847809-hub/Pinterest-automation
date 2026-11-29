@@ -20,7 +20,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: pinterest-article-publisher
+  group: devto-article-publisher
   cancel-in-progress: false
 jobs:
   publish:
