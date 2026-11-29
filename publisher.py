@@ -4,10 +4,10 @@ from io import BytesIO
 import requests
 from PIL import Image,ImageDraw,ImageFont
 
-API="https://api.github.com"; PAPI="https://api.pinterest.com/v5"
+API="https://api.github.com"
 SITES={
-"smarttools":{"repo":"husnainali847809-hub/Smart-Tools-Hub","base":"https://husnainali847809-hub.github.io/Smart-Tools-Hub","name":"SmartTools Hub","board":"Smart Tools Hub | Tips & Tutorials","accent":"#6658e8","topics":["How to calculate percentages step by step","How to use a word counter for clearer writing","A practical guide to converting common units","How to format JSON and make data easier to read","Simple ways to create stronger passwords","How to calculate age accurately","When to use a QR code generator","How a character counter helps with social media limits","A beginner-friendly guide to temperature conversion","How to convert colors between HEX and RGB"]},
-"templivox":{"repo":"husnainali847809-hub/TemplivoX","base":"https://husnainali847809-hub.github.io/TemplivoX","name":"TemplivoX","board":"TemplivoX | Printable Planners & Templates","accent":"#315b43","topics":["How to build a realistic weekly study plan","How to use a monthly budget planner","A simple daily planner routine for busy weeks","How to track expenses with a spreadsheet","How to prepare for exams with a revision planner","How to use a habit tracker consistently","What to include in a professional invoice template","How to plan a project with a simple checklist","How to use a meal planner to organize a week","How to choose between PDF, Word and Excel templates"]}}
+"smarttools":{"repo":"husnainali847809-hub/Smart-Tools-Hub","base":"https://husnainali847809-hub.github.io/Smart-Tools-Hub","name":"SmartTools Hub","accent":"#6658e8","topics":["How to calculate percentages step by step","How to use a word counter for clearer writing","A practical guide to converting common units","How to format JSON and make data easier to read","Simple ways to create stronger passwords","How to calculate age accurately","When to use a QR code generator","How a character counter helps with social media limits","A beginner-friendly guide to temperature conversion","How to convert colors between HEX and RGB"]},
+"templivox":{"repo":"husnainali847809-hub/TemplivoX","base":"https://husnainali847809-hub.github.io/TemplivoX","name":"TemplivoX","accent":"#315b43","topics":["How to build a realistic weekly study plan","How to use a monthly budget planner","A simple daily planner routine for busy weeks","How to track expenses with a spreadsheet","How to prepare for exams with a revision planner","How to use a habit tracker consistently","What to include in a professional invoice template","How to plan a project with a simple checklist","How to use a meal planner to organize a week","How to choose between PDF, Word and Excel templates"]}}
 def reqenv(k):
  v=os.getenv(k,"").strip()
  if not v: raise RuntimeError("Missing Actions secret: "+k)
@@ -66,10 +66,10 @@ def render(site,a,slug,date):
   if sec.get("bullets"):parts+="<ul>"+"".join(f"<li>{esc(x)}</li>" for x in sec["bullets"])+"</ul>"
   parts+="</section>"
  schema=json.dumps({"@context":"https://schema.org","@type":"Article","headline":a["title"],"description":a["description"],"datePublished":date,"mainEntityOfPage":url})
- return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(a['title'])} | {esc(site['name'])}</title><meta name="description" content="{esc(a['description'])}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{url}"><meta property="og:type" content="article"><meta property="og:site_name" content="{esc(site['name'])}"><meta property="og:title" content="{esc(a['title'])}"><meta property="og:description" content="{esc(a['description'])}"><meta property="og:url" content="{url}"><meta property="og:image" content="{site['base']}/assets/pinterest/{slug}.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{schema}</script><style>*{{box-sizing:border-box}}body{{margin:0;background:#f5f6f7;color:#20252b;font:17px/1.8 system-ui,Arial}}header{{background:#17202b;padding:20px 5%}}header a{{color:white;text-decoration:none;font-weight:800;font-size:22px}}main{{max-width:850px;margin:40px auto;padding:0 20px}}article{{background:white;border:1px solid #e5e8ec;border-radius:18px;padding:clamp(22px,5vw,54px)}}h1{{font-size:clamp(32px,5vw,48px);line-height:1.15}}h2{{font-size:25px;margin-top:34px}}.intro{{font-size:19px;color:#5d6873}}.cta{{background:{site['accent']};color:white;padding:22px;border-radius:14px;margin-top:35px}}.cta a{{background:white;color:{site['accent']};padding:9px 14px;border-radius:8px;text-decoration:none;font-weight:bold}}footer{{text-align:center;color:#78818a;padding:28px}}</style></head><body><header><a href="{site['base']}/">{esc(site['name'])}</a></header><main><article><h1>{esc(a['title'])}</h1><p class="intro">{esc(a['excerpt'])}</p><p><small>Published {date} · {esc(site['name'])}</small></p>{parts}<h2>Final thoughts</h2><p>{esc(a['conclusion'])}</p><div class="cta"><strong>{esc(site['name'])}</strong><p>Explore more helpful resources on our website.</p><a href="{site['base']}/">Visit website</a></div></article></main><footer>© {datetime.now(timezone.utc).year} {esc(site['name'])}</footer></body></html>"""
+ return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(a['title'])} | {esc(site['name'])}</title><meta name="description" content="{esc(a['description'])}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{url}"><meta property="og:type" content="article"><meta property="og:site_name" content="{esc(site['name'])}"><meta property="og:title" content="{esc(a['title'])}"><meta property="og:description" content="{esc(a['description'])}"><meta property="og:url" content="{url}"><meta property="og:image" content="{site['base']}/assets/social/{slug}.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{schema}</script><style>*{{box-sizing:border-box}}body{{margin:0;background:#f5f6f7;color:#20252b;font:17px/1.8 system-ui,Arial}}header{{background:#17202b;padding:20px 5%}}header a{{color:white;text-decoration:none;font-weight:800;font-size:22px}}main{{max-width:850px;margin:40px auto;padding:0 20px}}article{{background:white;border:1px solid #e5e8ec;border-radius:18px;padding:clamp(22px,5vw,54px)}}h1{{font-size:clamp(32px,5vw,48px);line-height:1.15}}h2{{font-size:25px;margin-top:34px}}.intro{{font-size:19px;color:#5d6873}}.cta{{background:{site['accent']};color:white;padding:22px;border-radius:14px;margin-top:35px}}.cta a{{background:white;color:{site['accent']};padding:9px 14px;border-radius:8px;text-decoration:none;font-weight:bold}}footer{{text-align:center;color:#78818a;padding:28px}}</style></head><body><header><a href="{site['base']}/">{esc(site['name'])}</a></header><main><article><h1>{esc(a['title'])}</h1><p class="intro">{esc(a['excerpt'])}</p><p><small>Published {date} · {esc(site['name'])}</small></p>{parts}<h2>Final thoughts</h2><p>{esc(a['conclusion'])}</p><div class="cta"><strong>{esc(site['name'])}</strong><p>Explore more helpful resources on our website.</p><a href="{site['base']}/">Visit website</a></div></article></main><footer>© {datetime.now(timezone.utc).year} {esc(site['name'])}</footer></body></html>"""
 def publish_site(gh,site,a,slug,date,img):
  repo=site["repo"];path=f"blog/{slug}.html";gh.put(repo,path,render(site,a,slug,date),"Publish article: "+a["title"])
- imgpath=f"assets/pinterest/{slug}.jpg";gh.put(repo,imgpath,img,"Add Pinterest graphic",True)
+ imgpath=f"assets/social/{slug}.jpg";gh.put(repo,imgpath,img,"Add Pinterest graphic",True)
  old,_=gh.get(repo,"blog/index.html");matches=re.findall(r"<article>.*?</article>",old or "",re.S)
  card=f'<article><h2><a href="{slug}.html">{esc(a["title"])}</a></h2><p>{esc(a["excerpt"])}</p><a href="{slug}.html">Read article</a></article>'
  cards=card+"".join(x for x in matches if slug not in x)
@@ -82,28 +82,6 @@ def publish_site(gh,site,a,slug,date,img):
     sm=sm.replace("</urlset>",f"<url><loc>{sitemap_url}</loc><lastmod>{date}</lastmod></url></urlset>")
   gh.put(repo,"sitemap.xml",sm,"Update sitemap")
  return f"{site['base']}/{path}",f"https://raw.githubusercontent.com/{repo}/main/{imgpath}"
-class Pinterest:
- def __init__(self):
-  token=os.getenv("PINTEREST_ACCESS_TOKEN","").strip()
-  app_id=os.getenv("PINTEREST_APP_ID","").strip()
-  app_secret=os.getenv("PINTEREST_APP_SECRET","").strip()
-  refresh=os.getenv("PINTEREST_REFRESH_TOKEN","").strip()
-  if app_id and app_secret and refresh:
-   rr=requests.post(PAPI+"/oauth/token",auth=(app_id,app_secret),data={"grant_type":"refresh_token","refresh_token":refresh},timeout=45)
-   rr.raise_for_status(); token=rr.json()["access_token"]
-   if rr.json().get("refresh_token") and rr.json()["refresh_token"]!=refresh:
-    print("WARNING: Pinterest rotated the refresh token; update PINTEREST_REFRESH_TOKEN in repository secrets.")
-  if not token: raise RuntimeError("Set PINTEREST_ACCESS_TOKEN or all three Pinterest refresh-token secrets.")
-  self.s=requests.Session();self.s.headers.update({"Authorization":"Bearer "+token,"Content-Type":"application/json"})
- def board(self,name):
-  r=self.s.get(PAPI+"/boards",params={"page_size":100},timeout=45);r.raise_for_status()
-  for x in r.json().get("items",[]):
-   if x.get("name","").lower()==name.lower():return x["id"]
-  r=self.s.post(PAPI+"/boards",json={"name":name,"description":"Useful guides and ideas","privacy":"PUBLIC"},timeout=45);r.raise_for_status();return r.json()["id"]
- def create(self,b,a,url,img):
-  tags=" ".join("#"+re.sub(r"[^A-Za-z0-9]","",x.replace(" ","")) for x in a.get("tags",[])[:4])
-  p={"board_id":b,"title":a["title"][:100],"description":(a["excerpt"]+" "+tags)[:490],"link":url,"alt_text":"Pinterest guide: "+a["title"],"media_source":{"source_type":"image_url","url":img,"is_standard":True}}
-  r=self.s.post(PAPI+"/pins",json=p,timeout=90);r.raise_for_status();return r.json()
 class DevTo:
  def __init__(self):
   key=reqenv("DEVTO_API_KEY")
