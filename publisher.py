@@ -9,9 +9,16 @@ SITES={
 "smarttools":{"repo":"husnainali847809-hub/Smart-Tools-Hub","base":"https://husnainali847809-hub.github.io/Smart-Tools-Hub","name":"SmartTools Hub","accent":"#6658e8","topics":["How to calculate percentages step by step","How to use a word counter for clearer writing","A practical guide to converting common units","How to format JSON and make data easier to read","Simple ways to create stronger passwords","How to calculate age accurately","When to use a QR code generator","How a character counter helps with social media limits","A beginner-friendly guide to temperature conversion","How to convert colors between HEX and RGB"]},
 "templivox":{"repo":"husnainali847809-hub/TemplivoX","base":"https://husnainali847809-hub.github.io/TemplivoX","name":"TemplivoX","accent":"#315b43","topics":["How to build a realistic weekly study plan","How to use a monthly budget planner","A simple daily planner routine for busy weeks","How to track expenses with a spreadsheet","How to prepare for exams with a revision planner","How to use a habit tracker consistently","What to include in a professional invoice template","How to plan a project with a simple checklist","How to use a meal planner to organize a week","How to choose between PDF, Word and Excel templates"]}}
 def reqenv(k):
- v=os.getenv(k,"").strip()
- if not v: raise RuntimeError("Missing Actions secret: "+k)
- return v
+ # Accept the shorter CONTENT_TOKEN name as an alias for the GitHub
+ # content-writing token, while keeping the original name compatible.
+ aliases={"GITHUB_CONTENT_TOKEN":["CONTENT_TOKEN"]}
+ names=[k]+aliases.get(k,[])
+ for name in names:
+  v=os.getenv(name,"").strip()
+  if v:return v
+ if k=="GITHUB_CONTENT_TOKEN":
+  raise RuntimeError("Missing Actions secret: add GITHUB_CONTENT_TOKEN or CONTENT_TOKEN")
+ raise RuntimeError("Missing Actions secret: "+k)
 def esc(x):return html.escape(str(x or ""),quote=True)
 def slugify(x):return re.sub(r"[^a-z0-9]+","-",x.lower()).strip("-")[:65]
 def gemini_models(api_key):
