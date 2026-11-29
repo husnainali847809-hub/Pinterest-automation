@@ -11,7 +11,7 @@ Publishes 4 original articles daily across SmartTools Hub and TemplivoX, and cro
 GitHub Actions scheduled workflows may start a little later than the cron time.
 
 ## Each run
-1. Gemini writes one original evergreen article.
+1. Gemini checks which text-generation models are available to the API key, then tries supported models in priority order with automatic retries and fallbacks. It writes one original evergreen article.
 2. The article is added to the selected website's `blog/` folder.
 3. A custom vertical 2:3 cover graphic is uploaded.
 4. The website blog index and sitemap are updated.
@@ -27,7 +27,7 @@ In Settings > Secrets and variables > Actions, add:
 - `GITHUB_CONTENT_TOKEN` — fine-grained GitHub token with Contents Read and write access to both `Smart-Tools-Hub` and `TemplivoX`.
 - `DEVTO_API_KEY` — DEV.to API key from Settings > Extensions > DEV Community API Keys.
 
-No Pinterest API credentials or Pinterest app approval are required for this DEV.to workflow.
+No Pinterest API credentials or Pinterest app approval are required for this DEV.to workflow. Gemini model selection is automatic: the script queries the models available to the supplied API key and falls back across supported text models if a model is unavailable or temporarily rate-limited. A valid Gemini API key and enabled API access are still required.
 
 Never put API keys or tokens in source code, workflow files, screenshots, or commits.
 
