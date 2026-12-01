@@ -6,7 +6,8 @@
     "How to Use a Word Counter for Clearer Writing",
     "A Simple Daily Planner Routine for Busy Weeks",
     "A Beginner's Guide to Converting Common Units Easily",
-    "How to Track Expenses with a Spreadsheet: A Guide"
+    "How to Track Expenses with a Spreadsheet: A Guide",
+    "How to Format JSON and Make Data Easier to Read"
   ],
   "published_slots": [
     "2026-11-29:manual:smarttools",
@@ -15,6 +16,7 @@
     "2026-11-29:16:00 PKT:smarttools",
     "2026-11-29:20:00 PKT:templivox",
     "2026-11-30:08:00 PKT:smarttools",
-    "2026-11-30:12:00 PKT:templivox"
+    "2026-11-30:12:00 PKT:templivox",
+    "2026-11-30:16:00 PKT:smarttools"
   ]
 }
