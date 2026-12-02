@@ -41,6 +41,8 @@ jobs:
           GITHUB_CONTENT_TOKEN: ${{ secrets.GITHUB_CONTENT_TOKEN }}
           CONTENT_TOKEN: ${{ secrets.CONTENT_TOKEN }}
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          PINTEREST_ACCESS_TOKEN: ${{ secrets.PINTEREST_ACCESS_TOKEN }}
+          PINTEREST_BOARD_ID: ${{ secrets.PINTEREST_BOARD_ID }}
           SCHEDULE_CRON: ${{ github.event.schedule }}
           MANUAL_SITE: ${{ inputs.site }}
         run: |
