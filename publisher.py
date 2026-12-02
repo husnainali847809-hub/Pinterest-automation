@@ -165,6 +165,26 @@ class DevTo:
   if not data.get("url"): raise RuntimeError("DEV.to returned no article URL: "+str(data)[:1000])
   return data
 
+class Pinterest:
+ def __init__(self):
+  self.token=os.getenv("PINTEREST_ACCESS_TOKEN","").strip()
+  self.board=os.getenv("PINTEREST_BOARD_ID","").strip()
+  self.enabled=bool(self.token and self.board)
+  self.s=requests.Session()
+  if self.enabled:
+   self.s.headers.update({"Authorization":"Bearer "+self.token,"Content-Type":"application/json"})
+ def publish(self,site,a,url,image_url):
+  if not self.enabled:
+   print("PINTEREST SKIPPED: add PINTEREST_ACCESS_TOKEN and PINTEREST_BOARD_ID Actions secrets to enable.")
+   return None
+  payload={"board_id":self.board,"title":a["title"][:100],"description":(a["excerpt"]+" Read the full guide on "+site["name"]+".")[:800],"link":url,"alt_text":a["title"][:500],"media_source":{"source_type":"image_url","url":image_url}}
+  r=self.s.post("https://api.pinterest.com/v5/pins",json=payload,timeout=90)
+  if r.status_code not in (200,201):
+   raise RuntimeError("Pinterest pin creation failed ("+str(r.status_code)+"): "+r.text[:1200])
+  data=r.json()
+  print("PUBLISHED PINTEREST PIN:",data.get("id","created"))
+  return data
+
 def main():
  ap=argparse.ArgumentParser();ap.add_argument("--cron",default=os.getenv("SCHEDULE_CRON",""));ap.add_argument("--site",default=os.getenv("MANUAL_SITE",""));ap.add_argument("--dry-run",action="store_true");args=ap.parse_args()
  schedule={"0 3 * * *":("smarttools","08:00 PKT"),"0 7 * * *":("templivox","12:00 PKT"),"0 11 * * *":("smarttools","16:00 PKT"),"0 15 * * *":("templivox","20:00 PKT")}
@@ -177,7 +197,7 @@ def main():
  topic=site["topics"][(len(state.get("titles",[]))//2)%len(site["topics"])]
  a=article(site,topic,state.get("titles",[]));suffix=hashlib.sha1((date+key+a["title"]).encode()).hexdigest()[:5];slug=f"{date}-{slugify(a['title'])}-{suffix}";img=graphic(site,a)
  if args.dry_run:print("DRY RUN: "+json.dumps({"site":site["name"],"topic":topic,"title":a["title"],"slug":slug},indent=2));return
- dt=DevTo();gh=GH();url,image_url=publish_site(gh,site,a,slug,date,img);result=dt.publish(site,a,url,image_url)
+ dt=DevTo();gh=GH();url,image_url=publish_site(gh,site,a,slug,date,img);result=dt.publish(site,a,url,image_url);Pinterest().publish(site,a,url,image_url)
  state.setdefault("titles",[]).append(a["title"]);state["titles"]=state["titles"][-200:]
  state.setdefault("published_slots",[]).append(slotkey);state["published_slots"]=state["published_slots"][-120:]
  json.dump(state,open("seen.json","w"),ensure_ascii=False,indent=2)
