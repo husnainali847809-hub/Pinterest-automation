@@ -39,3 +39,15 @@ Open Actions > DEV.to Article Publisher > Run workflow. Choose a website and kee
 
 ## Important
 Automated publishing does not guarantee search rankings or website traffic. Articles should be useful, accurate, distinct, and relevant to the target audience. Check the first few posts on DEV.to and your websites before leaving the schedule unattended.
+
+
+## Pinterest Pins (optional)
+After each article and DEV.to cross-post succeeds, the workflow can also create a standard Pinterest Pin using the same vertical 2:3 cover image and link it to the original article.
+
+Add these repository Actions secrets to enable Pinterest:
+- `PINTEREST_ACCESS_TOKEN` — a Pinterest user OAuth access token authorized with `pins:write`.
+- `PINTEREST_BOARD_ID` — the ID of the Pinterest board where Pins should be published.
+
+The Pinterest app's App ID and App Secret are not access tokens; they are used during OAuth authorization to obtain the user access token. Do not paste secrets into source code or chat. If either Pinterest secret is absent, Pinterest publishing is skipped and the existing website + DEV.to publishing continues normally.
+
+Pinterest Trial access may limit created Pins to the app owner/test account; it does not guarantee public distribution. The access token expires, so it must be renewed through Pinterest OAuth when expired and the Actions secret updated. The workflow does not yet rotate or store OAuth refresh tokens automatically.
