@@ -17,7 +17,8 @@
     "How to Plan Any Project with a Simple Checklist",
     "How a Character Counter Helps with Social Media Limits",
     "How to Use a Meal Planner to Organize Your Week",
-    "Temperature Conversion Made Simple: A Beginner's Guide"
+    "Temperature Conversion Made Simple: A Beginner's Guide",
+    "How to Choose Between PDF, Word and Excel Templates"
   ],
   "published_slots": [
     "2026-11-29:manual:smarttools",
@@ -37,6 +38,7 @@
     "2026-12-03:12:00 PKT:templivox",
     "2026-12-03:16:00 PKT:smarttools",
     "2026-12-03:20:00 PKT:templivox",
-    "2026-12-04:08:00 PKT:smarttools"
+    "2026-12-04:08:00 PKT:smarttools",
+    "2026-12-04:12:00 PKT:templivox"
   ]
 }
