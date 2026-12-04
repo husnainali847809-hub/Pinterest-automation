@@ -19,7 +19,8 @@
     "How to Use a Meal Planner to Organize Your Week",
     "Temperature Conversion Made Simple: A Beginner's Guide",
     "How to Choose Between PDF, Word and Excel Templates",
-    "How to Convert Colors Between HEX and RGB Easily"
+    "How to Convert Colors Between HEX and RGB Easily",
+    "How to Create a Realistic Weekly Study Plan That Works"
   ],
   "published_slots": [
     "2026-11-29:manual:smarttools",
@@ -41,6 +42,7 @@
     "2026-12-03:20:00 PKT:templivox",
     "2026-12-04:08:00 PKT:smarttools",
     "2026-12-04:12:00 PKT:templivox",
-    "2026-12-04:16:00 PKT:smarttools"
+    "2026-12-04:16:00 PKT:smarttools",
+    "2026-12-04:20:00 PKT:templivox"
   ]
 }
