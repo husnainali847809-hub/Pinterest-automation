@@ -41,6 +41,20 @@ Open Actions > DEV.to Article Publisher > Run workflow. Choose a website and kee
 Automated publishing does not guarantee search rankings or website traffic. Articles should be useful, accurate, distinct, and relevant to the target audience. Check the first few posts on DEV.to and your websites before leaving the schedule unattended.
 
 
+## Pinterest OAuth demo (for Standard Access video)
+
+A local personal-use demo is available in `pinterest_demo.py`. It demonstrates the real Pinterest OAuth authorization-code flow, lists the authenticated user's boards, and can publish a test Pin using a public 2:3 image URL.
+
+### Setup
+1. In the Pinterest app settings, register this exact redirect URI: `http://localhost:8765/callback`.
+2. Install dependencies: `pip install -r requirements.txt`.
+3. Set environment variables `PINTEREST_CLIENT_ID` and `PINTEREST_CLIENT_SECRET` (never put them in source code).
+4. Run `python pinterest_demo.py` and click **Connect Pinterest account**.
+5. Approve the requested `boards:read`, `boards:write`, `pins:read`, and `pins:write` scopes, select a board, and publish a test Pin with a public image URL.
+6. Record the real authorization and publishing flow for the Standard Access review video. Do not fake or edit in a successful publish if the API rejects it.
+
+The demo binds only to localhost and stores its token in `.pinterest_token.json`, which is excluded by `.gitignore`. Never commit or share this file. The GitHub Actions publishing workflow remains separate and continues to use repository Actions secrets.
+
 ## Pinterest Pins (optional)
 After each article and DEV.to cross-post succeeds, the workflow can also create a standard Pinterest Pin using the same vertical 2:3 cover image and link it to the original article.
 
