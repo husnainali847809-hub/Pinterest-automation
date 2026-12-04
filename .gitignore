@@ -1,0 +1,6 @@
+# Local Pinterest OAuth credentials and tokens
+.pinterest_token.json
+.env
+.env.*
+__pycache__/
+*.py[cod]
