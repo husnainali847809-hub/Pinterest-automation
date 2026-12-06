@@ -26,7 +26,8 @@
     "Using a Word Counter to Improve Writing Clarity",
     "Daily Planning Habits to Keep Your Busy Week on Track",
     "A Practical Guide to Converting Common Units Easily",
-    "Spreadsheet Expense Tracking: A Practical Starter Guide"
+    "Spreadsheet Expense Tracking: A Practical Starter Guide",
+    "How to Format JSON: A Beginner's Guide to Clean Data"
   ],
   "published_slots": [
     "2026-11-29:manual:smarttools",
@@ -55,6 +56,7 @@
     "2026-12-05:16:00 PKT:smarttools",
     "2026-12-05:20:00 PKT:templivox",
     "2026-12-06:08:00 PKT:smarttools",
-    "2026-12-06:12:00 PKT:templivox"
+    "2026-12-06:12:00 PKT:templivox",
+    "2026-12-06:16:00 PKT:smarttools"
   ]
 }
