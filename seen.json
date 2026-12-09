@@ -36,7 +36,8 @@
     "When to Use a QR Code Generator: A Beginner's Guide",
     "How to Plan Any Project with a Simple Checklist",
     "Project Planning Made Easy with a Simple Checklist",
-    "How to Convert Temperature Between Celsius and Fahrenheit"
+    "How to Convert Temperature Between Celsius and Fahrenheit",
+    "Weekly Meal Planning Made Simple: A Beginner's Guide"
   ],
   "published_slots": [
     "2026-11-29:manual:smarttools",
@@ -75,6 +76,7 @@
     "2026-12-08:08:00 PKT:smarttools",
     "2026-12-08:12:00 PKT:templivox",
     "2026-12-09:20:00 PKT:templivox",
-    "2026-12-09:08:00 PKT:smarttools"
+    "2026-12-09:08:00 PKT:smarttools",
+    "2026-12-09:12:00 PKT:templivox"
   ]
 }
