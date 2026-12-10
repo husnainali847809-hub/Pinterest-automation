@@ -38,7 +38,8 @@
     "Project Planning Made Easy with a Simple Checklist",
     "How to Convert Temperature Between Celsius and Fahrenheit",
     "Weekly Meal Planning Made Simple: A Beginner's Guide",
-    "A Beginner's Guide to Converting HEX and RGB Color Codes"
+    "A Beginner's Guide to Converting HEX and RGB Color Codes",
+    "Pick the Best Template: Choosing PDF, Word, or Excel"
   ],
   "published_slots": [
     "2026-11-29:manual:smarttools",
@@ -79,6 +80,7 @@
     "2026-12-09:20:00 PKT:templivox",
     "2026-12-09:08:00 PKT:smarttools",
     "2026-12-09:12:00 PKT:templivox",
-    "2026-12-10:16:00 PKT:smarttools"
+    "2026-12-10:16:00 PKT:smarttools",
+    "2026-12-10:20:00 PKT:templivox"
   ]
 }
