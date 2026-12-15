@@ -58,7 +58,8 @@
     "Organize Any Project Step-by-Step with a Checklist",
     "Understanding Temperature Scales: An Easy Starter Guide",
     "Smart Ways to Use a Meal Planner to Organize Your Week",
-    "Mastering Color Codes: Converting HEX and RGB Made Simple"
+    "Mastering Color Codes: Converting HEX and RGB Made Simple",
+    "Selecting the Best File Format: PDF, Word, or Excel"
   ],
   "published_slots": [
     "2026-11-29:manual:smarttools",
@@ -119,6 +120,7 @@
     "2026-12-14:20:00 PKT:templivox",
     "2026-12-14:08:00 PKT:smarttools",
     "2026-12-15:12:00 PKT:templivox",
-    "2026-12-15:16:00 PKT:smarttools"
+    "2026-12-15:16:00 PKT:smarttools",
+    "2026-12-15:20:00 PKT:templivox"
   ]
 }
