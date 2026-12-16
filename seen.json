@@ -62,7 +62,8 @@
     "Selecting the Best File Format: PDF, Word, or Excel",
     "How to Calculate Percentages: A Clear Step-by-Step Guide",
     "Build an Achievable Weekly Study Plan Step by Step",
-    "Clearer Writing Made Simple with a Word Counter Tool"
+    "Clearer Writing Made Simple with a Word Counter Tool",
+    "How to Use a Monthly Budget Planner for Everyday Life"
   ],
   "published_slots": [
     "2026-11-29:manual:smarttools",
@@ -127,6 +128,7 @@
     "2026-12-15:20:00 PKT:templivox",
     "2026-12-15:08:00 PKT:smarttools",
     "2026-12-16:12:00 PKT:templivox",
-    "2026-12-16:16:00 PKT:smarttools"
+    "2026-12-16:16:00 PKT:smarttools",
+    "2026-12-16:20:00 PKT:templivox"
   ]
 }
