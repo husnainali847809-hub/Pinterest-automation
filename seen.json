@@ -67,7 +67,8 @@
     "Mastering Everyday Conversions: A Practical Unit Guide",
     "Mastering Measurement: A Beginner's Guide to Unit Conversion",
     "How to Build a Simple Expense Tracker in Spreadsheets",
-    "Mastering JSON Formatting for Clear and Readable Data"
+    "Mastering JSON Formatting for Clear and Readable Data",
+    "Organize Exam Revision Effectively with a Planner"
   ],
   "published_slots": [
     "2026-11-29:manual:smarttools",
@@ -137,6 +138,7 @@
     "2026-12-16:08:00 PKT:smarttools",
     "2026-12-17:08:00 PKT:smarttools",
     "2026-12-17:12:00 PKT:templivox",
-    "2026-12-17:16:00 PKT:smarttools"
+    "2026-12-17:16:00 PKT:smarttools",
+    "2026-12-17:20:00 PKT:templivox"
   ]
 }
