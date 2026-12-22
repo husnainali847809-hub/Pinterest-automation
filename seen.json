@@ -87,7 +87,8 @@
     "How to Build an Easy Daily Planner Routine for Full Days",
     "Everyday Unit Conversions: A Straightforward Starter Guide",
     "How to Track Personal Expenses Using Any Spreadsheet",
-    "A Beginner Guide to Formatting JSON for Clearer Data"
+    "A Beginner Guide to Formatting JSON for Clearer Data",
+    "Smart Exam Preparation Using a Practical Revision Planner"
   ],
   "published_slots": [
     "2026-11-29:manual:smarttools",
@@ -177,6 +178,7 @@
     "2026-12-21:20:00 PKT:templivox",
     "2026-12-22:08:00 PKT:smarttools",
     "2026-12-22:12:00 PKT:templivox",
-    "2026-12-22:16:00 PKT:smarttools"
+    "2026-12-22:16:00 PKT:smarttools",
+    "2026-12-22:20:00 PKT:templivox"
   ]
 }
