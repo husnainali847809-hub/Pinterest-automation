@@ -98,7 +98,8 @@
     "Why a Character Counter Is Crucial for Social Media",
     "Plan Weekly Meals Efficiently: A Step-by-Step Guide",
     "Understanding Temperature Conversion: A Plain Guide",
-    "Picking the Right File Format: PDF, Word or Excel Templates"
+    "Picking the Right File Format: PDF, Word or Excel Templates",
+    "Converting Between HEX and RGB: A Practical Color Guide"
   ],
   "published_slots": [
     "2026-11-29:manual:smarttools",
@@ -199,6 +200,7 @@
     "2026-12-24:16:00 PKT:smarttools",
     "2026-12-24:20:00 PKT:templivox",
     "2026-12-25:08:00 PKT:smarttools",
-    "2026-12-25:12:00 PKT:templivox"
+    "2026-12-25:12:00 PKT:templivox",
+    "2026-12-25:16:00 PKT:smarttools"
   ]
 }
