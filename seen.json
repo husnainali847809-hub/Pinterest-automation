@@ -96,7 +96,8 @@
     "When to Use a QR Code Generator for Everyday Tasks",
     "How to Plan Any Project Successfully Using a Checklist",
     "Why a Character Counter Is Crucial for Social Media",
-    "Plan Weekly Meals Efficiently: A Step-by-Step Guide"
+    "Plan Weekly Meals Efficiently: A Step-by-Step Guide",
+    "Understanding Temperature Conversion: A Plain Guide"
   ],
   "published_slots": [
     "2026-11-29:manual:smarttools",
@@ -195,6 +196,7 @@
     "2026-12-24:08:00 PKT:smarttools",
     "2026-12-24:12:00 PKT:templivox",
     "2026-12-24:16:00 PKT:smarttools",
-    "2026-12-24:20:00 PKT:templivox"
+    "2026-12-24:20:00 PKT:templivox",
+    "2026-12-25:08:00 PKT:smarttools"
   ]
 }
