@@ -101,7 +101,8 @@
     "Picking the Right File Format: PDF, Word or Excel Templates",
     "Converting Between HEX and RGB: A Practical Color Guide",
     "Design a Realistic Weekly Study Plan That Actually Sticks",
-    "How to Calculate Percentages: An Easy Beginner Guide"
+    "How to Calculate Percentages: An Easy Beginner Guide",
+    "How to Master Your Money With a Monthly Budget Planner"
   ],
   "published_slots": [
     "2026-11-29:manual:smarttools",
@@ -205,6 +206,7 @@
     "2026-12-25:12:00 PKT:templivox",
     "2026-12-25:16:00 PKT:smarttools",
     "2026-12-25:20:00 PKT:templivox",
-    "2026-12-26:08:00 PKT:smarttools"
+    "2026-12-26:08:00 PKT:smarttools",
+    "2026-12-26:12:00 PKT:templivox"
   ]
 }
