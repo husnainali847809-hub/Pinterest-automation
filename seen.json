@@ -100,7 +100,8 @@
     "Understanding Temperature Conversion: A Plain Guide",
     "Picking the Right File Format: PDF, Word or Excel Templates",
     "Converting Between HEX and RGB: A Practical Color Guide",
-    "Design a Realistic Weekly Study Plan That Actually Sticks"
+    "Design a Realistic Weekly Study Plan That Actually Sticks",
+    "How to Calculate Percentages: An Easy Beginner Guide"
   ],
   "published_slots": [
     "2026-11-29:manual:smarttools",
@@ -203,6 +204,7 @@
     "2026-12-25:08:00 PKT:smarttools",
     "2026-12-25:12:00 PKT:templivox",
     "2026-12-25:16:00 PKT:smarttools",
-    "2026-12-25:20:00 PKT:templivox"
+    "2026-12-25:20:00 PKT:templivox",
+    "2026-12-26:08:00 PKT:smarttools"
   ]
 }
