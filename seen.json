@@ -107,7 +107,8 @@
     "A Simple Daily Planner Routine to Survive Busy Weeks",
     "A Practical Beginner Guide to Common Unit Conversions",
     "Beginner Guide to Tracking Daily Expenses in Spreadsheets",
-    "How to Format JSON to Make Structured Data Readable"
+    "How to Format JSON to Make Structured Data Readable",
+    "Master Exams Easily With a Smart Revision Planner"
   ],
   "published_slots": [
     "2026-11-29:manual:smarttools",
@@ -217,6 +218,7 @@
     "2026-12-26:20:00 PKT:templivox",
     "2026-12-27:08:00 PKT:smarttools",
     "2026-12-27:12:00 PKT:templivox",
-    "2026-12-27:16:00 PKT:smarttools"
+    "2026-12-27:16:00 PKT:smarttools",
+    "2026-12-27:20:00 PKT:templivox"
   ]
 }
