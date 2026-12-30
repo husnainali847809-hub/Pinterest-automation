@@ -118,7 +118,8 @@
     "Master Social Media Post Limits with a Character Counter",
     "Mastering Weekly Meal Planning: A Clear Beginner Guide",
     "Mastering Temperature Conversion: A Beginner Guide",
-    "Choosing the Right Template: PDF, Word, or Excel"
+    "Choosing the Right Template: PDF, Word, or Excel",
+    "Mastering HEX and RGB Color Codes for Beginners"
   ],
   "published_slots": [
     "2026-11-29:manual:smarttools",
@@ -239,6 +240,7 @@
     "2026-12-29:16:00 PKT:smarttools",
     "2026-12-29:20:00 PKT:templivox",
     "2026-12-30:08:00 PKT:smarttools",
-    "2026-12-30:12:00 PKT:templivox"
+    "2026-12-30:12:00 PKT:templivox",
+    "2026-12-30:16:00 PKT:smarttools"
   ]
 }
