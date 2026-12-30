@@ -119,10 +119,10 @@
     "Mastering Weekly Meal Planning: A Clear Beginner Guide",
     "Mastering Temperature Conversion: A Beginner Guide",
     "Choosing the Right Template: PDF, Word, or Excel",
-    "Mastering HEX and RGB Color Codes for Beginners"
+    "Mastering HEX and RGB Color Codes for Beginners",
+    "A Practical Guide to Setting Up a Weekly Study Schedule"
   ],
   "published_slots": [
-    "2026-11-29:manual:smarttools",
     "2026-11-29:08:00 PKT:smarttools",
     "2026-11-29:12:00 PKT:templivox",
     "2026-11-29:16:00 PKT:smarttools",
@@ -241,6 +241,7 @@
     "2026-12-29:20:00 PKT:templivox",
     "2026-12-30:08:00 PKT:smarttools",
     "2026-12-30:12:00 PKT:templivox",
-    "2026-12-30:16:00 PKT:smarttools"
+    "2026-12-30:16:00 PKT:smarttools",
+    "2026-12-30:20:00 PKT:templivox"
   ]
 }
