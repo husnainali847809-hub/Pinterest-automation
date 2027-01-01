@@ -125,10 +125,10 @@
     "How to Organize Your Finances With a Monthly Budget Planner",
     "Sharpen Your Writing Flow with an Online Word Counter",
     "Daily Planning Habits to Keep Busy Weeks Under Control",
-    "How to Convert Everyday Units Quickly and Accurately"
+    "How to Convert Everyday Units Quickly and Accurately",
+    "Build a Simple Expense Tracking Spreadsheet from Scratch"
   ],
   "published_slots": [
-    "2026-11-30:12:00 PKT:templivox",
     "2026-11-30:16:00 PKT:smarttools",
     "2026-12-01:20:00 PKT:templivox",
     "2026-12-01:08:00 PKT:smarttools",
@@ -247,6 +247,7 @@
     "2026-12-31:12:00 PKT:templivox",
     "2026-12-31:16:00 PKT:smarttools",
     "2026-12-31:20:00 PKT:templivox",
-    "2027-01-01:08:00 PKT:smarttools"
+    "2027-01-01:08:00 PKT:smarttools",
+    "2027-01-01:12:00 PKT:templivox"
   ]
 }
