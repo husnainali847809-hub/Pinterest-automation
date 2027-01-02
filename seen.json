@@ -128,10 +128,10 @@
     "How to Convert Everyday Units Quickly and Accurately",
     "Build a Simple Expense Tracking Spreadsheet from Scratch",
     "Clean JSON Formatting: How to Make Raw Data Readable",
-    "How to Build an Exam Revision Planner That Works"
+    "How to Build an Exam Revision Planner That Works",
+    "How to Build Truly Secure Passwords With Ease"
   ],
   "published_slots": [
-    "2026-12-01:08:00 PKT:smarttools",
     "2026-12-02:12:00 PKT:templivox",
     "2026-12-02:16:00 PKT:smarttools",
     "2026-12-02:20:00 PKT:templivox",
@@ -250,6 +250,7 @@
     "2027-01-01:08:00 PKT:smarttools",
     "2027-01-01:12:00 PKT:templivox",
     "2027-01-01:16:00 PKT:smarttools",
-    "2027-01-01:20:00 PKT:templivox"
+    "2027-01-01:20:00 PKT:templivox",
+    "2027-01-02:08:00 PKT:smarttools"
   ]
 }
